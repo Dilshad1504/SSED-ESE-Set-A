@@ -19,4 +19,4 @@ if (Test-Path monitoring) {
     }
     Invoke-Kube apply -f monitoring
 }
-Invoke-Kube -n bookstore get svc,pvc,pods
+Invoke-Kube -n bookstore get 'svc,pvc,pods'
