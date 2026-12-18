@@ -2,7 +2,7 @@
 
 Sachin Kumar · CSEAI-C · AI316B
 
-[Demo branch](https://github.com/Sachin18s/SSED-ESE-Set-A/tree/demo/bookstore) · [Task sheet](SET-A.md) · [Live-run evidence](evidence/)
+[Instructor PR #6](https://github.com/atindeRR/SSED-ESE-Set-A/pull/6) · [Demo branch](https://github.com/Sachin18s/SSED-ESE-Set-A/tree/demo/bookstore) · [Task sheet](SET-A.md) · [Live-run evidence](evidence/)
 
 ## Architecture
 
@@ -51,6 +51,7 @@ Invoke-WebRequest http://127.0.0.1:18080/api/orders -Method Post -ContentType ap
 [Frontend](https://hub.docker.com/r/sachin8809/ssed-bookstore-frontend/tags) and [backend](https://hub.docker.com/r/sachin8809/ssed-bookstore-backend/tags) are tagged demo307-v1. See [push digests](evidence/digests.txt) in frontend then backend order and [cluster pulls](evidence/pulls.txt). For a rebuild use your own Docker Hub account and update the two deployment image references.
 
 ```powershell
+$env:DOCKERHUB_USER = Read-Host "Your Docker Hub username"
 docker login
 foreach ($component in 'frontend','backend') {
     $tag = "$env:DOCKERHUB_USER/ssed-bookstore-${component}:demo307-v1"
@@ -73,3 +74,5 @@ Run the [queries](prometheus/queries.txt) in order at [Prometheus](http://127.0.
 Run ./test-alert.ps1 on the isolated demo only. It enables a temporary 503 route, sends a catalogue request each second and a failed request every third iteration, then removes the switch. The alert considers only API traffic. The five-minute error fraction must exceed 5% continuously for two minutes, evaluated every 10 seconds. Below 0.1 requests/s or with no error series the expression returns zero. Allow five minutes for the window to clear. If interrupted, run kubectl -n bookstore set env deployment/backend DEMO_ERRORS-.
 
 See [order](evidence/order.png), [targets](evidence/targets.png), [dashboard](evidence/dashboard.png), [pending](evidence/pending.png), [rule](evidence/alert.png) and [evaluation](evidence/evaluation.json). Screenshots and API samples were taken seconds apart, so continuously changing values can differ.
+
+After the controlled test, [post-test checks](evidence/after-test.txt) show all five pods ready, the test route disabled and both targets up.
